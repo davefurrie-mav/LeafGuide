@@ -3,7 +3,7 @@
 
 import { useState, useMemo } from 'react';
 import Image from 'next/image';
-import { Search, SlidersHorizontal, Leaf, Info, Sprout, Wind } from 'lucide-react';
+import { Search, SlidersHorizontal, Leaf, Info, Sprout, Wind, Camera } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -17,11 +17,13 @@ import {
 } from '@/components/ui/select';
 import { PLANTS, Plant } from '@/lib/plant-data';
 import { PlantDetailsModal } from '@/components/PlantDetailsModal';
+import { IdentifyPlantModal } from '@/components/IdentifyPlantModal';
 
 export default function Home() {
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [selectedPlant, setSelectedPlant] = useState<Plant | null>(null);
+  const [isIdentifyOpen, setIsIdentifyOpen] = useState(false);
 
   const filteredPlants = useMemo(() => {
     return PLANTS.filter((plant) => {
@@ -49,8 +51,13 @@ export default function Home() {
             <a href="#" className="text-sm font-medium hover:text-primary transition-colors">Care Guide</a>
             <a href="#" className="text-sm font-medium hover:text-primary transition-colors">About</a>
           </div>
-          <Button size="sm" className="bg-accent text-accent-foreground hover:bg-accent/80 border-none">
-            Get Started
+          <Button 
+            size="sm" 
+            className="bg-accent text-accent-foreground hover:bg-accent/80 border-none"
+            onClick={() => setIsIdentifyOpen(true)}
+          >
+            <Camera className="mr-2 h-4 w-4" />
+            Identify Plant
           </Button>
         </div>
       </nav>
@@ -96,6 +103,13 @@ export default function Home() {
                     <SelectItem value="Flowering">Flowering</SelectItem>
                   </SelectContent>
                 </Select>
+                <Button 
+                  onClick={() => setIsIdentifyOpen(true)}
+                  className="h-14 px-8 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold shadow-lg shadow-primary/20 flex items-center gap-2"
+                >
+                  <Camera className="h-5 w-5" />
+                  Identify
+                </Button>
               </div>
             </div>
           </div>
@@ -159,7 +173,7 @@ export default function Home() {
                       alt={plant.commonName} 
                       fill 
                       className="object-cover transition-transform duration-500 group-hover:scale-110"
-                      data-ai-hint="plant image"
+                      data-ai-hint={plant.imageHint}
                     />
                     <div className="absolute top-4 right-4">
                       <Badge className="bg-background/80 backdrop-blur-sm text-foreground hover:bg-background border-none shadow-sm">
@@ -255,6 +269,11 @@ export default function Home() {
         plant={selectedPlant} 
         open={!!selectedPlant} 
         onOpenChange={(open) => !open && setSelectedPlant(null)} 
+      />
+
+      <IdentifyPlantModal 
+        open={isIdentifyOpen} 
+        onOpenChange={setIsIdentifyOpen} 
       />
     </div>
   );

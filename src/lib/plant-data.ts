@@ -1,4 +1,6 @@
 
+import { PlaceHolderImages } from './placeholder-images';
+
 export interface Plant {
   id: string;
   commonName: string;
@@ -10,7 +12,16 @@ export interface Plant {
   lightRequirement: 'Low' | 'Medium' | 'High';
   waterRequirement: 'Low' | 'Medium' | 'High';
   imageUrl: string;
+  imageHint: string;
 }
+
+const getImage = (id: string) => {
+  const img = PlaceHolderImages.find(p => p.id === id);
+  return {
+    url: img?.imageUrl || `https://picsum.photos/seed/${id}/800/600`,
+    hint: img?.imageHint || 'plant'
+  };
+};
 
 export const PLANTS: Plant[] = [
   {
@@ -23,7 +34,8 @@ export const PLANTS: Plant[] = [
     category: 'Indoor',
     lightRequirement: 'Medium',
     waterRequirement: 'Medium',
-    imageUrl: 'https://picsum.photos/seed/monstera/800/600',
+    imageUrl: getImage('monstera').url,
+    imageHint: getImage('monstera').hint,
   },
   {
     id: '2',
@@ -35,7 +47,8 @@ export const PLANTS: Plant[] = [
     category: 'Indoor',
     lightRequirement: 'Low',
     waterRequirement: 'Low',
-    imageUrl: 'https://picsum.photos/seed/snakeplant/800/600',
+    imageUrl: getImage('snakeplant').url,
+    imageHint: getImage('snakeplant').hint,
   },
   {
     id: '3',
@@ -47,7 +60,8 @@ export const PLANTS: Plant[] = [
     category: 'Indoor',
     lightRequirement: 'High',
     waterRequirement: 'Medium',
-    imageUrl: 'https://picsum.photos/seed/fiddleleaf/800/600',
+    imageUrl: getImage('fiddleleaf').url,
+    imageHint: getImage('fiddleleaf').hint,
   },
   {
     id: '4',
@@ -59,7 +73,8 @@ export const PLANTS: Plant[] = [
     category: 'Indoor',
     lightRequirement: 'Low',
     waterRequirement: 'Medium',
-    imageUrl: 'https://picsum.photos/seed/pothos/800/600',
+    imageUrl: getImage('pothos').url,
+    imageHint: getImage('pothos').hint,
   },
   {
     id: '5',
@@ -71,7 +86,8 @@ export const PLANTS: Plant[] = [
     category: 'Succulent',
     lightRequirement: 'High',
     waterRequirement: 'Low',
-    imageUrl: 'https://picsum.photos/seed/succulents/800/600',
+    imageUrl: getImage('succulents').url,
+    imageHint: getImage('succulents').hint,
   },
   {
     id: '6',
@@ -83,7 +99,8 @@ export const PLANTS: Plant[] = [
     category: 'Flowering',
     lightRequirement: 'Low',
     waterRequirement: 'High',
-    imageUrl: 'https://picsum.photos/seed/peacelily/800/600',
+    imageUrl: getImage('peacelily').url,
+    imageHint: getImage('peacelily').hint,
   },
   {
     id: '7',
@@ -95,7 +112,8 @@ export const PLANTS: Plant[] = [
     category: 'Succulent',
     lightRequirement: 'High',
     waterRequirement: 'Low',
-    imageUrl: 'https://picsum.photos/seed/aloe/800/600',
+    imageUrl: getImage('aloe').url,
+    imageHint: getImage('aloe').hint,
   },
   {
     id: '8',
@@ -107,6 +125,7 @@ export const PLANTS: Plant[] = [
     category: 'Indoor',
     lightRequirement: 'Medium',
     waterRequirement: 'Medium',
-    imageUrl: 'https://picsum.photos/seed/spiderplant/800/600',
+    imageUrl: getImage('spiderplant').url,
+    imageHint: getImage('spiderplant').hint,
   }
 ];

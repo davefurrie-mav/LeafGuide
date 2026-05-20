@@ -3,49 +3,49 @@
   "placeholderImages": [
     {
       "id": "monstera",
-      "description": "Monstera Deliciosa with large green leaves",
+      "description": "Monstera Deliciosa plant",
       "imageUrl": "https://picsum.photos/seed/monstera/800/600",
       "imageHint": "monstera plant"
     },
     {
-      "id": "snake-plant",
-      "description": "Snake plant in a modern pot",
+      "id": "snakeplant",
+      "description": "Snake plant in pot",
       "imageUrl": "https://picsum.photos/seed/snakeplant/800/600",
       "imageHint": "snake plant"
     },
     {
-      "id": "fiddle-leaf",
-      "description": "Fiddle Leaf Fig tree in living room",
+      "id": "fiddleleaf",
+      "description": "Fiddle leaf fig tree",
       "imageUrl": "https://picsum.photos/seed/fiddleleaf/800/600",
       "imageHint": "fiddle fig"
     },
     {
       "id": "pothos",
-      "description": "Trailing Golden Pothos plant",
+      "description": "Golden pothos trailing",
       "imageUrl": "https://picsum.photos/seed/pothos/800/600",
       "imageHint": "pothos plant"
     },
     {
-      "id": "succulent-collection",
-      "description": "Various small succulent plants",
+      "id": "succulents",
+      "description": "Succulent garden",
       "imageUrl": "https://picsum.photos/seed/succulents/800/600",
       "imageHint": "succulent plants"
     },
     {
-      "id": "peace-lily",
-      "description": "White flowering peace lily",
+      "id": "peacelily",
+      "description": "Peace lily flower",
       "imageUrl": "https://picsum.photos/seed/peacelily/800/600",
       "imageHint": "peace lily"
     },
     {
-      "id": "aloevera",
-      "description": "Fresh aloe vera plant",
+      "id": "aloe",
+      "description": "Aloe vera plant",
       "imageUrl": "https://picsum.photos/seed/aloe/800/600",
       "imageHint": "aloe vera"
     },
     {
-      "id": "spider-plant",
-      "description": "Healthy spider plant hanging",
+      "id": "spiderplant",
+      "description": "Spider plant hanging",
       "imageUrl": "https://picsum.photos/seed/spiderplant/800/600",
       "imageHint": "spider plant"
     }
