@@ -1,11 +1,27 @@
 
-import type {Metadata} from 'next';
+import type {Metadata, Viewport} from 'next';
 import './globals.css';
 import { FirebaseProvider } from '@/firebase';
+
+export const viewport: Viewport = {
+  themeColor: '#4a5d3f',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+};
 
 export const metadata: Metadata = {
   title: 'LeafGuide AI - Your Botanical Companion',
   description: 'Explore a comprehensive plant catalog with AI-powered care recommendations.',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'LeafGuide AI',
+  },
+  formatDetection: {
+    telephone: false,
+  },
 };
 
 export default function RootLayout({
