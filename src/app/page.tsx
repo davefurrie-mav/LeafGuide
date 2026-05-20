@@ -3,7 +3,8 @@
 
 import { useState, useMemo } from 'react';
 import Image from 'next/image';
-import { Search, SlidersHorizontal, Leaf, Info, Sprout, Wind, Camera } from 'lucide-react';
+import Link from 'next/link';
+import { Search, SlidersHorizontal, Leaf, Info, Sprout, Wind, Camera, MessageSquare } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -48,17 +49,32 @@ export default function Home() {
           </div>
           <div className="hidden md:flex items-center gap-6">
             <a href="#" className="text-sm font-medium hover:text-primary transition-colors">Catalog</a>
+            <Link href="/forum" className="text-sm font-medium hover:text-primary transition-colors flex items-center gap-2">
+               Community
+            </Link>
             <a href="#" className="text-sm font-medium hover:text-primary transition-colors">Care Guide</a>
-            <a href="#" className="text-sm font-medium hover:text-primary transition-colors">About</a>
           </div>
-          <Button 
-            size="sm" 
-            className="bg-accent text-accent-foreground hover:bg-accent/80 border-none"
-            onClick={() => setIsIdentifyOpen(true)}
-          >
-            <Camera className="mr-2 h-4 w-4" />
-            Identify Plant
-          </Button>
+          <div className="flex items-center gap-2">
+             <Button 
+              size="sm" 
+              variant="outline"
+              className="hidden sm:flex border-primary/20"
+              asChild
+            >
+              <Link href="/forum">
+                <MessageSquare className="mr-2 h-4 w-4" />
+                Forum
+              </Link>
+            </Button>
+            <Button 
+              size="sm" 
+              className="bg-accent text-accent-foreground hover:bg-accent/80 border-none"
+              onClick={() => setIsIdentifyOpen(true)}
+            >
+              <Camera className="mr-2 h-4 w-4" />
+              Identify
+            </Button>
+          </div>
         </div>
       </nav>
 
@@ -137,15 +153,15 @@ export default function Home() {
                    <p className="text-xs text-muted-foreground">Deep botanical data</p>
                  </div>
                </div>
-               <div className="flex items-center gap-4">
-                 <div className="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
-                   <Wind className="h-6 w-6" />
+               <Link href="/forum" className="flex items-center gap-4 group">
+                 <div className="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 group-hover:bg-blue-200 transition-colors">
+                   <MessageSquare className="h-6 w-6" />
                  </div>
                  <div>
-                   <h4 className="font-bold">Air Quality</h4>
-                   <p className="text-xs text-muted-foreground">Purification stats</p>
+                   <h4 className="font-bold">Community</h4>
+                   <p className="text-xs text-muted-foreground">Share your grow story</p>
                  </div>
-               </div>
+               </Link>
              </div>
            </div>
         </section>
@@ -240,10 +256,10 @@ export default function Home() {
             <div>
               <h4 className="font-bold text-lg mb-6 text-accent">Quick Links</h4>
               <ul className="space-y-4 text-primary-foreground/70">
-                <li><a href="#" className="hover:text-accent transition-colors">Search Catalog</a></li>
+                <li><Link href="/" className="hover:text-accent transition-colors">Search Catalog</Link></li>
+                <li><Link href="/forum" className="hover:text-accent transition-colors">Grow Stories</Link></li>
                 <li><a href="#" className="hover:text-accent transition-colors">Care Calculator</a></li>
-                <li><a href="#" className="hover:text-accent transition-colors">Plant Identification</a></li>
-                <li><a href="#" className="hover:text-accent transition-colors">Community Forum</a></li>
+                <li><a href="#" className="hover:text-accent transition-colors">About Us</a></li>
               </ul>
             </div>
             <div>

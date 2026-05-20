@@ -1,0 +1,43 @@
+
+'use client';
+
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { type FirebaseApp } from 'firebase/app';
+import { type Firestore } from 'firebase/firestore';
+import { type Auth } from 'firebase/auth';
+import { initializeFirebase } from './index';
+
+interface FirebaseContextType {
+  app: FirebaseApp | null;
+  db: Firestore | null;
+  auth: Auth | null;
+}
+
+const FirebaseContext = createContext<FirebaseContextType>({
+  app: null,
+  db: null,
+  auth: null,
+});
+
+export function FirebaseProvider({ children }: { children: React.ReactNode }) {
+  const [services, setServices] = useState<FirebaseContextType>({
+    app: null,
+    db: null,
+    auth: null,
+  });
+
+  useEffect(() => {
+    const { app, db, auth } = initializeFirebase();
+    setServices({ app, db, auth });
+  }, []);
+
+  return (
+    <FirebaseContext.Provider value={services}>
+      {children}
+    </FirebaseContext.Provider>
+  );
+}
+
+export const useFirebase = () => useContext(FirebaseContext);
+export const useFirestore = () => useContext(FirebaseContext).db;
+export const useAuth = () => useContext(FirebaseContext).auth;

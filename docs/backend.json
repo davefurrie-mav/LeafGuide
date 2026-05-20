@@ -1,0 +1,28 @@
+
+{
+  "entities": {
+    "Post": {
+      "title": "Grow Story",
+      "description": "A community post shared by a user about their plant growth journey.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the story." },
+        "content": { "type": "string", "description": "The body text of the story." },
+        "authorName": { "type": "string", "description": "Display name of the author." },
+        "authorUid": { "type": "string", "description": "Firebase UID of the author." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the post was created." },
+        "imageUrl": { "type": "string", "description": "Optional image URL for the story." }
+      },
+      "required": ["title", "content", "authorName", "authorUid", "createdAt"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/posts/{postId}": {
+      "schema": "#/entities/Post",
+      "description": "Collection of community grow stories."
+    }
+  }
+}
