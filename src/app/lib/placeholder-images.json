@@ -1,0 +1,53 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "monstera",
+      "description": "Monstera Deliciosa with large green leaves",
+      "imageUrl": "https://picsum.photos/seed/monstera/800/600",
+      "imageHint": "monstera plant"
+    },
+    {
+      "id": "snake-plant",
+      "description": "Snake plant in a modern pot",
+      "imageUrl": "https://picsum.photos/seed/snakeplant/800/600",
+      "imageHint": "snake plant"
+    },
+    {
+      "id": "fiddle-leaf",
+      "description": "Fiddle Leaf Fig tree in living room",
+      "imageUrl": "https://picsum.photos/seed/fiddleleaf/800/600",
+      "imageHint": "fiddle fig"
+    },
+    {
+      "id": "pothos",
+      "description": "Trailing Golden Pothos plant",
+      "imageUrl": "https://picsum.photos/seed/pothos/800/600",
+      "imageHint": "pothos plant"
+    },
+    {
+      "id": "succulent-collection",
+      "description": "Various small succulent plants",
+      "imageUrl": "https://picsum.photos/seed/succulents/800/600",
+      "imageHint": "succulent plants"
+    },
+    {
+      "id": "peace-lily",
+      "description": "White flowering peace lily",
+      "imageUrl": "https://picsum.photos/seed/peacelily/800/600",
+      "imageHint": "peace lily"
+    },
+    {
+      "id": "aloevera",
+      "description": "Fresh aloe vera plant",
+      "imageUrl": "https://picsum.photos/seed/aloe/800/600",
+      "imageHint": "aloe vera"
+    },
+    {
+      "id": "spider-plant",
+      "description": "Healthy spider plant hanging",
+      "imageUrl": "https://picsum.photos/seed/spiderplant/800/600",
+      "imageHint": "spider plant"
+    }
+  ]
+}
