@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "monstera",
+      "description": "Monstera Deliciosa plant",
+      "imageUrl": "https://picsum.photos/seed/monstera/800/600",
+      "imageHint": "monstera plant"
+    },
+    {
+      "id": "snakeplant",
+      "description": "Snake plant in pot",
+      "imageUrl": "https://picsum.photos/seed/snakeplant/800/600",
+      "imageHint": "snake plant"
+    },
+    {
+      "id": "fiddleleaf",
+      "description": "Fiddle leaf fig tree",
+      "imageUrl": "https://picsum.photos/seed/fiddleleaf/800/600",
+      "imageHint": "fiddle fig"
+    },
+    {
+      "id": "pothos",
+      "description": "Golden pothos trailing",
+      "imageUrl": "https://picsum.photos/seed/pothos/800/600",
+      "imageHint": "pothos plant"
+    },
+    {
+      "id": "succulents",
+      "description": "Succulent garden",
+      "imageUrl": "https://picsum.photos/seed/succulents/800/600",
+      "imageHint": "succulent plants"
+    },
+    {
+      "id": "peacelily",
+      "description": "Peace lily flower",
+      "imageUrl": "https://picsum.photos/seed/peacelily/800/600",
+      "imageHint": "peace lily"
+    },
+    {
+      "id": "aloe",
+      "description": "Aloe vera plant",
+      "imageUrl": "https://picsum.photos/seed/aloe/800/600",
+      "imageHint": "aloe vera"
+    },
+    {
+      "id": "spiderplant",
+      "description": "Spider plant hanging",
+      "imageUrl": "https://picsum.photos/seed/spiderplant/800/600",
+      "imageHint": "spider plant"
+    }
+  ]
 }

@@ -3,6 +3,13 @@
 
 This project is a PWA (Progressive Web App) that can be submitted to the Google Play Store using Trusted Web Activity (TWA).
 
+## 0. Install Node.js (The Foundation)
+If you get an error saying `'npm' is not recognized`, it means you need to install Node.js first.
+1. Go to [nodejs.org](https://nodejs.org/).
+2. Download the **LTS** (Long Term Support) version.
+3. Run the installer and follow the instructions.
+4. **Restart your computer** (or at least close and reopen your terminal) after the installation finishes.
+
 ## 1. What is a Terminal?
 A terminal is an app where you type commands. Here is how to find it:
 - **macOS**: Press `Cmd + Space`, type "Terminal".
@@ -41,8 +48,3 @@ Build your signed Android App Bundle:
 bubblewrap build
 ```
 This generates an `.aab` file. Upload this to the **Production** track in the Google Play Console.
-
-## Features
-- **AI Identification**: Snap a photo to identify plants.
-- **Grow Stories**: Community forum for sharing progress.
-- **PWA Support**: Full offline support and installable.
