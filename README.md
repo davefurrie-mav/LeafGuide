@@ -3,35 +3,39 @@
 
 This project is a PWA (Progressive Web App) that can be submitted to the Google Play Store using Trusted Web Activity (TWA).
 
-## What is a Terminal?
-To build the Android app, you need to use a terminal on your computer. Here is how to find it:
+## 1. What is a Terminal?
+A terminal is an app where you type commands. Here is how to find it:
 - **macOS**: Press `Cmd + Space`, type "Terminal".
 - **Windows**: Press `Start`, type "PowerShell".
 - **Linux**: Press `Ctrl + Alt + T`.
 
-## How to submit to Google Play Store
+## 2. Installing Tools Globally
+To use the build tools, you need to install them "globally" on your computer.
+1. Open your terminal.
+2. Type this command and press **Enter**:
+   ```bash
+   npm install -g @bubblewrap/cli
+   ```
+3. **What does `-g` do?** It stands for "global." It means the `bubblewrap` command will work in any folder on your computer, not just this one.
 
-### 1. Install Bubblewrap locally
-In your computer's terminal, run:
-```bash
-npm install -g @bubblewrap/cli
-```
+## 3. How to submit to Google Play Store
 
-### 2. Initialize the TWA project
-Run the initialization command pointing to your deployed URL:
+### Initialize the TWA project
+Once Bubblewrap is installed, run the initialization command pointing to your deployed URL:
 ```bash
 bubblewrap init --manifest=https://<your-app-url>/manifest.webmanifest
 ```
 
-### 3. Verification (Digital Asset Links)
-The file `public/.well-known/assetlinks.json` is ready. 
+### Verification (Digital Asset Links)
+The file `public/.well-known/assetlinks.json` is included in this project. 
 1. Open the **Google Play Console**.
 2. Go to **Setup > App Integrity**.
 3. Copy your **SHA-256 certificate fingerprint**.
-4. Replace the placeholder `00:00...` in `public/.well-known/assetlinks.json` with your actual fingerprint.
-5. Redeploy your app.
+4. Open `public/.well-known/assetlinks.json` in this editor.
+5. Replace the placeholder `00:00...` with your actual fingerprint.
+6. Deploy your app again so the file is live at `https://<your-app-url>/.well-known/assetlinks.json`.
 
-### 4. Build and Upload
+### Build and Upload
 Build your signed Android App Bundle:
 ```bash
 bubblewrap build
