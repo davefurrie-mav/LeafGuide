@@ -3,7 +3,7 @@
 
 import { useState, useMemo } from 'react';
 import { useUser, useFirestore, useCollection } from '@/firebase';
-import { collection, query, orderBy, addDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, query, orderBy, addDoc, serverTimestamp, type Timestamp } from 'firebase/firestore';
 import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 import { useAuth } from '@/firebase/provider';
 import { Button } from '@/components/ui/button';
@@ -13,6 +13,16 @@ import { Textarea } from '@/components/ui/textarea';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Loader2, MessageSquare, LogIn, LogOut, PlusCircle, Leaf, Calendar } from 'lucide-react';
 import { format } from 'date-fns';
+
+interface ForumPost {
+  id: string;
+  title: string;
+  content: string;
+  authorName: string;
+  authorUid: string;
+  authorPhoto?: string;
+  createdAt: Timestamp | null;
+}
 
 export default function ForumPage() {
   const { user, loading: authLoading } = useUser();
@@ -27,12 +37,16 @@ export default function ForumPage() {
     return query(collection(db, 'posts'), orderBy('createdAt', 'desc'));
   }, [db]);
 
-  const { data: posts, loading: postsLoading } = useCollection(postsQuery);
+  const { data: posts, loading: postsLoading } = useCollection<ForumPost>(postsQuery);
 
   const handleSignIn = async () => {
     if (!auth) return;
     const provider = new GoogleAuthProvider();
-    await signInWithPopup(auth, provider);
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      console.error('Sign in error:', error);
+    }
   };
 
   const handleSignOut = () => auth && signOut(auth);
@@ -42,18 +56,23 @@ export default function ForumPage() {
     if (!user || !db || !title.trim() || !content.trim()) return;
 
     setPosting(true);
-    addDoc(collection(db, 'posts'), {
-      title,
-      content,
-      authorName: user.displayName,
-      authorUid: user.uid,
-      authorPhoto: user.photoURL,
-      createdAt: serverTimestamp(),
-    });
-    
-    setTitle('');
-    setContent('');
-    setPosting(false);
+    try {
+      addDoc(collection(db, 'posts'), {
+        title: title.trim(),
+        content: content.trim(),
+        authorName: user.displayName || 'Anonymous',
+        authorUid: user.uid,
+        authorPhoto: user.photoURL || '',
+        createdAt: serverTimestamp(),
+      });
+      
+      setTitle('');
+      setContent('');
+    } catch (error) {
+      console.error('Post creation error:', error);
+    } finally {
+      setPosting(false);
+    }
   };
 
   return (
@@ -75,8 +94,8 @@ export default function ForumPage() {
               </Button>
             </div>
           ) : (
-            <Button size="sm" onClick={handleSignIn}>
-              <LogIn className="h-4 w-4 mr-2" /> Join Community
+            <Button size="sm" onClick={handleSignIn} disabled={authLoading}>
+              {authLoading ? <Loader2 className="animate-spin h-4 w-4" /> : <><LogIn className="h-4 w-4 mr-2" /> Join Community</>}
             </Button>
           )}
         </div>
@@ -105,6 +124,7 @@ export default function ForumPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   className="rounded-xl border-muted focus:ring-primary"
+                  maxLength={100}
                 />
                 <Textarea 
                   placeholder="How's your plant doing? Any tips for others?" 
@@ -112,6 +132,7 @@ export default function ForumPage() {
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                   className="rounded-xl border-muted focus:ring-primary"
+                  maxLength={2000}
                 />
                 <Button 
                   disabled={posting || !title.trim() || !content.trim()} 
@@ -122,7 +143,7 @@ export default function ForumPage() {
               </form>
             </CardContent>
           </Card>
-        ) : (
+        ) : !authLoading && (
           <div className="bg-accent/10 border-2 border-dashed border-accent/30 rounded-3xl p-12 text-center mb-12">
             <MessageSquare className="h-12 w-12 text-accent mx-auto mb-4" />
             <h3 className="text-xl font-bold mb-2">Sign in to share your journey</h3>
@@ -139,7 +160,7 @@ export default function ForumPage() {
               <Loader2 className="h-10 w-10 animate-spin text-primary" />
             </div>
           ) : posts && posts.length > 0 ? (
-            posts.map((post: any) => (
+            posts.map((post) => (
               <Card key={post.id} className="border-none shadow-md hover:shadow-lg transition-shadow rounded-2xl overflow-hidden bg-background">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between mb-4">
@@ -152,7 +173,7 @@ export default function ForumPage() {
                         <p className="font-bold leading-none">{post.authorName}</p>
                         <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
-                          {post.createdAt?.toDate ? format(post.createdAt.toDate(), 'MMM d, yyyy') : 'Recently'}
+                          {post.createdAt ? format(post.createdAt.toDate(), 'MMM d, yyyy') : 'Just now'}
                         </p>
                       </div>
                     </div>
