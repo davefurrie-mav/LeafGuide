@@ -1,4 +1,3 @@
-
 import { PlaceHolderImages } from './placeholder-images';
 
 export interface Plant {
@@ -17,9 +16,16 @@ export interface Plant {
 
 const getImage = (id: string) => {
   const img = PlaceHolderImages.find(p => p.id === id);
+  if (img) {
+    return {
+      url: img.imageUrl,
+      hint: img.imageHint
+    };
+  }
+  // Fallback if ID doesn't match
   return {
-    url: img?.imageUrl || `https://picsum.photos/seed/${id}/800/600`,
-    hint: img?.imageHint || 'plant'
+    url: `https://picsum.photos/seed/${id}/800/600`,
+    hint: 'plant'
   };
 };
 

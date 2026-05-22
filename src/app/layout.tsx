@@ -1,4 +1,3 @@
-
 import type {Metadata, Viewport} from 'next';
 import './globals.css';
 import { FirebaseProvider } from '@/firebase';
@@ -13,7 +12,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: 'LeafGuide AI - Your Botanical Companion',
   description: 'Explore a comprehensive plant catalog with AI-powered care recommendations.',
-  manifest: '/manifest.webmanifest',
+  // Removed manual manifest link as Next.js automatically handles manifest.ts routes
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',

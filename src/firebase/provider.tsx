@@ -1,11 +1,10 @@
-
 'use client';
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { type FirebaseApp } from 'firebase/app';
-import { type Firestore } from 'firebase/firestore';
-import { type Auth } from 'firebase/auth';
-import { initializeFirebase } from './index';
+import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
+import { getFirestore, type Firestore } from 'firebase/firestore';
+import { getAuth, type Auth } from 'firebase/auth';
+import { firebaseConfig } from './config';
 
 interface FirebaseContextType {
   app: FirebaseApp | null;
@@ -18,6 +17,17 @@ const FirebaseContext = createContext<FirebaseContextType>({
   db: null,
   auth: null,
 });
+
+/**
+ * Initializes Firebase services. 
+ * Defined here to avoid circular dependency with index.ts.
+ */
+export function initializeFirebase() {
+  const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+  return { app, db, auth };
+}
 
 export function FirebaseProvider({ children }: { children: React.ReactNode }) {
   const [services, setServices] = useState<FirebaseContextType>({
@@ -39,5 +49,6 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
 }
 
 export const useFirebase = () => useContext(FirebaseContext);
+export const useFirebaseApp = () => useContext(FirebaseContext).app;
 export const useFirestore = () => useContext(FirebaseContext).db;
 export const useAuth = () => useContext(FirebaseContext).auth;
