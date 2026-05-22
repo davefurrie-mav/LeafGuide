@@ -8,8 +8,17 @@ This project is a PWA (Progressive Web App) designed to be submitted to the Goog
 Before you can package your app, it must be live on the internet.
 
 ### Step A: Push to GitHub
-1. Create a new repository on [GitHub](https://github.com/new).
-2. Follow the instructions to push your code from your computer to GitHub.
+1. Create a new repository on [GitHub](https://github.com/new). **Do not** initialize it with a README or License.
+2. Open your terminal in this project folder and run these commands one by one:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+   git push -u origin main
+   ```
+   *(Replace the URL with the one GitHub provides you after creating the repo)*
 
 ### Step B: Connect to Firebase App Hosting
 1. Go to the [Firebase Console](https://console.firebase.google.com/).
