@@ -5,6 +5,8 @@ import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
 import { getFirestore, type Firestore } from 'firebase/firestore';
 import { getAuth, type Auth } from 'firebase/auth';
 import { firebaseConfig } from './config';
+import { FirebaseErrorListener } from '@/components/FirebaseErrorListener';
+import { Toaster } from '@/components/ui/toaster';
 
 interface FirebaseContextType {
   app: FirebaseApp | null;
@@ -18,10 +20,6 @@ const FirebaseContext = createContext<FirebaseContextType>({
   auth: null,
 });
 
-/**
- * Initializes Firebase services. 
- * Defined here to avoid circular dependency with index.ts.
- */
 export function initializeFirebase() {
   const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
   const db = getFirestore(app);
@@ -43,7 +41,9 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <FirebaseContext.Provider value={services}>
+      <FirebaseErrorListener />
       {children}
+      <Toaster />
     </FirebaseContext.Provider>
   );
 }

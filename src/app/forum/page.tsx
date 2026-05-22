@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -13,6 +12,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Loader2, MessageSquare, LogIn, LogOut, PlusCircle, Leaf, Calendar } from 'lucide-react';
 import { format } from 'date-fns';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError, type SecurityRuleContext } from '@/firebase/errors';
 
 interface ForumPost {
   id: string;
@@ -51,28 +52,37 @@ export default function ForumPage() {
 
   const handleSignOut = () => auth && signOut(auth);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!user || !db || !title.trim() || !content.trim()) return;
 
     setPosting(true);
-    try {
-      addDoc(collection(db, 'posts'), {
-        title: title.trim(),
-        content: content.trim(),
-        authorName: user.displayName || 'Anonymous',
-        authorUid: user.uid,
-        authorPhoto: user.photoURL || '',
-        createdAt: serverTimestamp(),
+    const postData = {
+      title: title.trim(),
+      content: content.trim(),
+      authorName: user.displayName || 'Anonymous',
+      authorUid: user.uid,
+      authorPhoto: user.photoURL || '',
+      createdAt: serverTimestamp(),
+    };
+
+    const postsRef = collection(db, 'posts');
+    
+    addDoc(postsRef, postData)
+      .then(() => {
+        setTitle('');
+        setContent('');
+        setPosting(false);
+      })
+      .catch(async (error) => {
+        const permissionError = new FirestorePermissionError({
+          path: 'posts',
+          operation: 'create',
+          requestResourceData: postData,
+        } satisfies SecurityRuleContext);
+        errorEmitter.emit('permission-error', permissionError);
+        setPosting(false);
       });
-      
-      setTitle('');
-      setContent('');
-    } catch (error) {
-      console.error('Post creation error:', error);
-    } finally {
-      setPosting(false);
-    }
   };
 
   return (
