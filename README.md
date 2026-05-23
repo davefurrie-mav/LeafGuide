@@ -8,33 +8,29 @@ This project is a PWA (Progressive Web App) designed to be submitted to the Goog
 Before you can package your app, it must be live on the internet.
 
 ### Step A: Push to GitHub
-1. Create a new repository on [GitHub](https://github.com/new). **Do not** initialize it with a README or License.
-2. Open your terminal in this project folder and run these commands one by one:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
-   git push -u origin main
-   ```
-   *(Replace the URL with the one GitHub provides you after creating the repo)*
+If you haven't already, you need to put your code on GitHub. Open your terminal in this project folder and run:
+1. **Initialize Git**: `git init`
+2. **Add Files**: `git add .`
+3. **Commit**: `git commit -m "Initial commit"`
+4. **Create Repo**: Go to [GitHub](https://github.com/new), create a new repository, and copy the URL.
+5. **Connect**: `git remote add origin YOUR_GITHUB_REPO_URL`
+6. **Push**: `git push -u origin main`
 
 ### Step B: Connect to Firebase App Hosting
 1. Go to the [Firebase Console](https://console.firebase.google.com/).
 2. Select your project.
 3. Go to **Build > App Hosting**.
 4. Click **Get Started** and connect your GitHub repository.
-5. Firebase will provide you with a URL (e.g., `https://your-app-id.web.app`). This is your **Deployed App URL**.
+5. Firebase will provide you with a URL (e.g., `https://your-app-id.web.app`).
 
 ---
 
 ## 2. Troubleshooting: Windows Script Error
-If you see "running scripts is disabled on this system" when running `npm`, copy and paste this command into your **PowerShell (Run as Administrator)**:
+If you see "running scripts is disabled on this system" when running `npm`, run this in **PowerShell (Run as Administrator)**:
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
-Then type `Y` and press Enter.
+Type `Y` and press Enter.
 
 ---
 
@@ -47,7 +43,7 @@ npm install -g @bubblewrap/cli
 ```
 
 ### Step B: Initialize
-Run this command, replacing the URL with your **actual deployed app URL** from Firebase:
+Run this command, replacing the URL with your **actual deployed app URL**:
 ```bash
 bubblewrap init --manifest=https://your-app-url.web.app/manifest.webmanifest
 ```
@@ -65,6 +61,3 @@ Generate your signed Android App Bundle:
 ```bash
 bubblewrap build
 ```
-
-## 4. Upload
-This generates an `.aab` file in your local folder. Upload this file to the **Production** track in the Google Play Console.
