@@ -11,9 +11,9 @@ Your code is currently saved in the **Cloud** inside this editor. To move it to 
 ## 2. PHASE 1: In this Cloud Editor (Run these now)
 
 ### Step A: Open the Editor Terminal
-1. Look at the **bottom of this screen**.
-2. Click the tab labeled **Terminal**.
-3. If you don't see it, go to the top menu: **Terminal > New Terminal**.
+1. Look at the **bottom of this screen**. There is a tab labeled **Terminal**. Click it.
+2. If you don't see it, look at the **gray menu bar at the very top of this editor area** (inside your browser tab, above the code). 
+3. Click **Terminal > New Terminal**.
 
 ### Step B: Push to GitHub
 Type these commands one by one into the terminal at the bottom:
