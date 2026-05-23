@@ -8,12 +8,19 @@ This project is a PWA (Progressive Web App) designed to be submitted to the Goog
 Before you can package your app, it must be live on the internet.
 
 ### Step A: Push to GitHub
-If you haven't already, you need to put your code on GitHub. Open your terminal in this project folder and run:
+If you haven't already, you need to put your code on GitHub. 
+
+**How to open your terminal in this folder:**
+1. Open this project folder in **File Explorer**.
+2. Click the address bar at the top (it looks like `C:\Users\Name\Projects\LeafGuide`).
+3. Type `powershell` and hit **Enter**.
+
+**Run these commands in order:**
 1. **Initialize Git**: `git init`
 2. **Add Files**: `git add .`
 3. **Commit**: `git commit -m "Initial commit"`
 4. **Create Repo**: Go to [GitHub](https://github.com/new), create a new repository, and copy the URL.
-5. **Connect**: `git remote add origin YOUR_GITHUB_REPO_URL`
+5. **Connect**: `git remote add origin YOUR_GITHUB_REPO_URL` (Replace with your actual URL)
 6. **Push**: `git push -u origin main`
 
 ### Step B: Connect to Firebase App Hosting
@@ -27,10 +34,12 @@ If you haven't already, you need to put your code on GitHub. Open your terminal 
 
 ## 2. Troubleshooting: Windows Script Error
 If you see "running scripts is disabled on this system" when running `npm`, run this in **PowerShell (Run as Administrator)**:
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-```
-Type `Y` and press Enter.
+1. Right-click your Start button and choose **Windows PowerShell (Admin)**.
+2. Type this and press Enter:
+   ```powershell
+   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+   ```
+3. Type `Y` and press Enter.
 
 ---
 
