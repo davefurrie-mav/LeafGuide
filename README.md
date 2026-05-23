@@ -20,9 +20,10 @@ Type these commands one by one into the terminal at the bottom:
 1. `git init`
 2. `git add .`
 3. `git commit -m "Initial commit"`
-4. **Create a Repo**: Go to [GitHub](https://github.com/new), create a new repository named `leafguide-ai`, and copy the URL.
-5. `git remote add origin YOUR_GITHUB_REPO_URL` (Replace with your actual URL)
-6. `git push -u origin main`
+4. **Create a Repo**: Go to [GitHub](https://github.com/new), create a new repository named `leafguide-ai`.
+5. **Copy Your Link**: On your new GitHub page, find the URL (it looks like `https://github.com/YOUR_USERNAME/leafguide-ai.git`).
+6. `git remote add origin PASTE_YOUR_LINK_HERE` (Make sure to remove "PASTE_YOUR_LINK_HERE" and put your real link)
+7. `git push -u origin main`
 
 ### Step C: Deploy to Firebase
 1. Go to the [Firebase Console](https://console.firebase.google.com/).
